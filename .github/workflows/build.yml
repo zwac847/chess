@@ -10,6 +10,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Find project
         run: |
+          Z=$(find . -name '*.zip' -not -path './.git/*' | head -1)
+          if [ -n "$Z" ] && [ -z "$(find . -name settings.gradle -not -path './.git/*')" ]; then mkdir -p _src && unzip -qo "$Z" -d _src; fi
           S=$(find . -name settings.gradle -not -path './.git/*' | head -1)
           if [ -z "$S" ]; then echo "settings.gradle yok. Repo icerigi:"; find . -not -path './.git/*' | head -50; exit 1; fi
           echo "PROJ=$(dirname $S)" >> $GITHUB_ENV
